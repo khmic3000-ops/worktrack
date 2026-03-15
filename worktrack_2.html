@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkTrack</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f4f0;
+  --white: #ffffff;
+  --surface: #fafaf8;
+  --border: #e8e6e0;
+  --border2: #d4d1c8;
+  --text: #1a1916;
+  --muted: #8a8880;
+  --accent: #2d5a27;
+  --accent-light: #e8f0e6;
+  --accent2: #1a3a6e;
+  --accent2-light: #e6ecf5;
+  --warn: #8a4a00;
+  --warn-light: #fef3e6;
+  --danger: #8a1a1a;
+  --danger-light: #fde8e8;
+  --success: #1a5a2a;
+  --success-light: #e8f5ec;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── LOGIN ── */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.login-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.login-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.login-logo-dot {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.login-sub { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.3px; }
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input:focus { border-color: var(--accent); }
+.field input::placeholder { color: var(--muted); }
+.login-err { color: var(--danger); font-size: 12px; margin-top: -8px; margin-bottom: 12px; display: none; }
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-login:hover { background: #234820; }
+.login-hint {
+  margin-top: 20px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── APP SHELL ── */
+.app { display: none; min-height: 100vh; }
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.h-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent);
+  display: flex; align-items: center; gap: 7px;
+}
+.h-logo-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+.h-nav { display: flex; gap: 2px; }
+.nav-btn {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.nav-btn:hover { color: var(--text); background: var(--bg); }
+.nav-btn.active { color: var(--text); background: var(--bg); font-weight: 500; }
+.h-right { display: flex; align-items: center; gap: 12px; }
+.user-badge {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+}
+.user-av {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 600;
+}
+.btn-logout {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+.btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+.live-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ── PAGES ── */
+.page { display: none; padding: 28px; max-width: 1100px; margin: 0 auto; }
+.page.active { display: block; animation: fadeUp 0.25s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.page-sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+.card + .card { margin-top: 16px; }
+
+/* ── CHECK-IN PAGE ── */
+.checkin-center {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.time-display {
+  text-align: center;
+  padding: 32px 0 20px;
+}
+.time-big {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 52px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.time-date { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+.checkin-state {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.state-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.state-title { font-weight: 500; font-size: 14px; }
+.state-body { padding: 20px; }
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.status-indicator {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border2);
+  flex-shrink: 0;
+}
+.status-indicator.green { background: #2d8a3e; box-shadow: 0 0 0 3px rgba(45,138,62,0.15); }
+.status-indicator.orange { background: #e07b20; }
+.status-indicator.red { background: #cc2222; }
+
+.gps-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.gps-icon { font-size: 14px; flex-shrink: 0; }
+
+.action-btns { display: flex; gap: 10px; }
+.btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #234820; }
+.btn-primary:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+.btn-outline { background: var(--white); color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--border2); background: var(--surface); }
+.btn-outline:disabled { color: var(--muted); cursor: not-allowed; }
+.btn-danger-out { background: var(--white); color: var(--danger); border: 1px solid var(--border); }
+.btn-danger-out:hover { border-color: var(--danger); background: var(--danger-light); }
+.btn-sm {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sm.green { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-sm.green:hover { background: #234820; }
+
+/* History log on checkin page */
+.mini-log { margin-top: 20px; }
+.mini-log-title { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.3px; }
+.log-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.log-row:last-child { border-bottom: none; }
+
+/* ── STATS / DASHBOARD ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.stat-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.3px; font-weight: 500; }
+.stat-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+}
+.stat-val.green { color: var(--accent); }
+.stat-val.orange { color: var(--warn); }
+.stat-val.red { color: var(--danger); }
+.stat-val.blue { color: var(--accent2); }
+.stat-change { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── TABLE ── */
+.table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.table-top-title { font-weight: 500; font-size: 14px; }
+.table-filters { display: flex; gap: 8px; }
+input.filter, select.filter {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+}
+input.filter:focus, select.filter:focus { border-color: var(--accent); }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--bg); }
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.pill-green { background: var(--success-light); color: var(--success); }
+.pill-orange { background: var(--warn-light); color: var(--warn); }
+.pill-red { background: var(--danger-light); color: var(--danger); }
+.pill-gray { background: var(--bg); color: var(--muted); }
+.pill-blue { background: var(--accent2-light); color: var(--accent2); }
+
+/* Late chart */
+.late-bars { margin-top: 12px; }
+.late-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.late-bar-name { width: 130px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.late-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.late-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--warn);
+  transition: width 0.5s ease;
+}
+.late-bar-val { width: 28px; text-align: right; color: var(--muted); flex-shrink: 0; }
+
+/* ── ADMIN ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.form-field label { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
+.form-field input, .form-field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+}
+.form-field input:focus, .form-field select:focus { border-color: var(--accent); }
+
+/* Notifs */
+.notif-wrap { position: fixed; top: 68px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+.notif {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  animation: slideR 0.25s ease;
+  display: flex; align-items: center; gap: 8px;
+  max-width: 300px;
+}
+.notif-ok { background: var(--success-light); color: var(--success); border: 1px solid #b8dfc0; }
+.notif-err { background: var(--danger-light); color: var(--danger); border: 1px solid #f0baba; }
+.notif-info { background: var(--accent2-light); color: var(--accent2); border: 1px solid #b8c8e0; }
+@keyframes slideR { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ── CHECKOUT MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.modal-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.modal-head {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; }
+.modal-close {
+  width: 28px; height: 28px;
+  background: var(--bg);
+  border: none; border-radius: 6px;
+  font-size: 16px; cursor: pointer; color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: var(--border); color: var(--text); }
+.modal-body { padding: 20px 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+
+/* Step indicator */
+.steps {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 20px;
+}
+.step-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border2);
+  transition: all 0.2s;
+}
+.step-dot.active { background: var(--accent); transform: scale(1.3); }
+.step-dot.done { background: var(--accent); opacity: 0.4; }
+.step-label { font-size: 11px; color: var(--muted); margin-left: 4px; }
+
+/* Object code select */
+.obj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.obj-card {
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.obj-card:hover { border-color: var(--accent); background: var(--accent-light); }
+.obj-card.selected { border-color: var(--accent); background: var(--accent-light); }
+.obj-code { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--accent); }
+.obj-name { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Section select */
+.section-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sec-pill {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--muted);
+}
+.sec-pill:hover { border-color: var(--accent2); color: var(--accent2); }
+.sec-pill.selected { border-color: var(--accent2); background: var(--accent2-light); color: var(--accent2); font-weight: 500; }
+
+/* Description textarea */
+.desc-area {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  resize: vertical;
+  min-height: 90px;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+.desc-area:focus { border-color: var(--accent); }
+.char-count { font-size: 11px; color: var(--muted); text-align: right; margin-top: 4px; }
+
+/* Sheets status */
+.sheets-status {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.sheets-status.ok { background: var(--success-light); color: var(--success); border: 1px solid #b8dfc0; }
+.sheets-status.err { background: var(--danger-light); color: var(--danger); border: 1px solid #f0baba; }
+.sheets-status.loading { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+/* Google Sheets config block */
+.sheets-cfg {
+  background: var(--accent2-light);
+  border: 1px solid #b8c8e0;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.sheets-cfg-title {
+  font-weight: 600; font-size: 13px; color: var(--accent2);
+  margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+}
+.sheets-url-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #b8c8e0;
+  border-radius: 7px;
+  font-family: 'Inter', monospace;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  margin-top: 10px;
+}
+.sheets-url-input:focus { border-color: var(--accent2); }
+.steps-list {
+  margin: 10px 0 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps-list li {
+  counter-increment: step;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 0 4px 24px;
+  position: relative;
+  line-height: 1.5;
+}
+.steps-list li::before {
+  content: counter(step);
+  position: absolute; left: 0;
+  width: 16px; height: 16px;
+  background: var(--accent2);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 9px;
+  display: flex; align-items: center; justify-content: center;
+  top: 5px;
+}
+.steps-list li a { color: var(--accent2); }
+.steps-list li code {
+  background: rgba(26,58,110,0.1);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+
+/* Section label */
+.section-lbl { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 12px; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  header { padding: 0 16px; }
+  .page { padding: 16px; }
+  .time-big { font-size: 36px; }
+  .h-nav .nav-btn { padding: 6px 10px; font-size: 12px; }
+  .action-btns { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <div class="login-logo"><div class="login-logo-dot"></div>WorkTrack</div>
+    <div class="login-sub">Система учёта рабочего времени</div>
+    <div class="field">
+      <label>ЛОГИН</label>
+      <input type="text" id="li-login" placeholder="например: ivan.petrov" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>ПАРОЛЬ</label>
+      <input type="password" id="li-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-err" id="loginErr">Неверный логин или пароль</div>
+    <button class="btn-login" onclick="doLogin()">Войти</button>
+    <div class="login-hint">
+      <strong>Демо аккаунты:</strong><br>
+      admin / admin123 — руководитель<br>
+      oleksiy / pass1 — офис<br>
+      maria / pass2 — офис<br>
+      ivan / pass3 — удалённо<br>
+      olena / pass4 — фриланс
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ APP ══════════════ -->
+<div class="app" id="appWrap">
+  <header>
+    <div class="h-logo"><div class="h-logo-dot"></div>WorkTrack</div>
+    <nav class="h-nav" id="hNav">
+      <button class="nav-btn active" data-page="checkin" onclick="showPage('checkin',this)">Отметка</button>
+      <button class="nav-btn" data-page="today" onclick="showPage('today',this)">Сегодня</button>
+      <button class="nav-btn manager-only" data-page="dashboard" onclick="showPage('dashboard',this)" style="display:none">Дашборд</button>
+      <button class="nav-btn manager-only" data-page="admin" onclick="showPage('admin',this)" style="display:none">Настройки</button>
+    </nav>
+    <div class="h-right">
+      <div class="live-time" id="hClock">00:00</div>
+      <div class="user-badge">
+        <div class="user-av" id="hAv">??</div>
+        <span id="hName">—</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Выйти</button>
+    </div>
+  </header>
+
+  <div class="notif-wrap" id="notifWrap"></div>
+
+  <!-- ── CHECK-IN ── -->
+  <div class="page active" id="page-checkin">
+    <div class="checkin-center">
+      <div class="time-display">
+        <div class="time-big" id="bigClock">00:00:00</div>
+        <div class="time-date" id="bigDate">загрузка...</div>
+      </div>
+
+      <div class="checkin-state">
+        <div class="state-header">
+          <div class="state-title" id="stateTitle">Ваш статус сегодня</div>
+          <div id="statePill"></div>
+        </div>
+        <div class="state-body">
+          <div class="status-row">
+            <div class="status-indicator" id="stateInd"></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;" id="stateMsg">Загрузка...</div>
+              <div style="font-size:11px;color:var(--muted);" id="stateDetail"></div>
+            </div>
+          </div>
+
+          <!-- IP detection -->
+          <div class="gps-row" id="ipRow">
+            <div class="gps-icon">🌐</div>
+            <div style="flex:1;">
+              <div style="font-weight:500;" id="ipText">Определяем IP-адрес...</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:1px;" id="ipDetail">Проверка офисной сети</div>
+            </div>
+            <div id="ipBadge"></div>
+          </div>
+          <!-- Wi-Fi SSID -->
+          <div class="gps-row" id="ssidRow">
+            <div class="gps-icon">📶</div>
+            <div style="flex:1;">
+              <div style="font-weight:500;font-size:12px;color:var(--muted);margin-bottom:4px;">Название вашей Wi-Fi сети</div>
+              <input id="ssidInput" class="field" style="margin:0;padding:6px 10px;font-size:12px;width:100%;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:inherit;color:var(--text);outline:none;" placeholder="например: Office_WiFi_2G">
+            </div>
+          </div>
+
+          <div class="action-btns">
+            <button class="btn btn-primary" id="btnCheckIn" onclick="doCheckIn()">✓ Отметить приход</button>
+            <button class="btn btn-outline" id="btnCheckOut" onclick="doCheckOut()" disabled>Отметить уход</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-log" id="myLogWrap">
+        <div class="mini-log-title">МОЯ ИСТОРИЯ (последние 7 дней)</div>
+        <div id="myLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TODAY ── -->
+  <div class="page" id="page-today">
+    <div class="page-title">Сегодня</div>
+    <div class="page-sub" id="todaySubtitle">загрузка...</div>
+    <div class="stats-grid" id="todayStats"></div>
+    <div class="table-wrap">
+      <div class="table-top">
+        <div class="table-top-title">Статус сотрудников</div>
+      </div>
+      <table>
+        <thead><tr>
+          <th>СОТРУДНИК</th>
+          <th>ПРИХОД</th>
+          <th>УХОД</th>
+          <th>ЧАСОВ</th>
+          <th>СЕТЬ / IP</th>
+          <th>СТАТУС</th>
+        </tr></thead>
+        <tbody id="todayTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD (manager) ── -->
+  <div class="page" id="page-dashboard">
+    <div class="page-title">Дашборд</div>
+    <div class="page-sub">Статистика за последние 30 дней</div>
+
+    <div class="stats-grid" id="dashStats"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;" id="dashCharts">
+      <div class="card">
+        <div class="section-lbl">ОПОЗДАНИЯ ПО СОТРУДНИКАМ</div>
+        <div class="late-bars" id="lateBars"></div>
+      </div>
+      <div class="card">
+        <div class="section-lbl">СВОДКА ПО ТИПУ</div>
+        <div id="typeSummary" style="margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-top">
+        <div class="table-top-title">Журнал посещений</div>
+        <div class="table-filters">
+          <input class="filter" type="date" id="filterDate" oninput="renderLog()">
+          <select class="filter" id="filterWorker" onchange="renderLog()"><option value="">Все сотрудники</option></select>
+          <select class="filter" id="filterStatus" onchange="renderLog()">
+            <option value="">Все статусы</option>
+            <option value="on-time">Вовремя</option>
+            <option value="late">Опоздание</option>
+          </select>
+          <button class="btn-sm green" onclick="exportCSV()">↓ CSV</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr>
+            <th>СОТРУДНИК</th>
+            <th>ДАТА</th>
+            <th>ПРИХОД</th>
+            <th>УХОД</th>
+            <th>ЧАСОВ</th>
+            <th>ОБЪЕКТ</th>
+            <th>РАЗДЕЛ</th>
+            <th>СЕТЬ / IP</th>
+            <th>СТАТУС</th>
+          </tr></thead>
+          <tbody id="logTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ADMIN ── -->
+  <div class="page" id="page-admin">
+    <div class="page-title">Настройки</div>
+    <div class="page-sub">Управление сотрудниками и параметрами</div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="section-lbl">РАБОЧИЙ ДЕНЬ И СЕТЬ</div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>НАЧАЛО</label>
+          <input type="time" id="cfgStart" value="09:00">
+        </div>
+        <div class="form-field">
+          <label>КОНЕЦ</label>
+          <input type="time" id="cfgEnd" value="18:00">
+        </div>
+        <div class="form-field">
+          <label>ОПОЗДАНИЕ ЧЕРЕЗ (МИН)</label>
+          <input type="number" id="cfgLate" value="15" min="0" max="60">
+        </div>
+        <div class="form-field" style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%;flex:none;" onclick="saveCfg()">Сохранить</button>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+        <div class="form-field" style="max-width:500px;">
+          <label>ОФИСНЫЕ IP-АДРЕСА (через запятую)</label>
+          <input id="cfgIPs" placeholder="например: 93.170.10.5, 93.170.10.6" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:7px;font-family:inherit;font-size:13px;color:var(--text);background:var(--white);outline:none;">
+        </div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
+          <div style="font-size:12px;color:var(--muted);" id="myIPDisplay">Ваш текущий IP: определяем...</div>
+          <button class="btn-sm" onclick="addMyIP()">+ Добавить мой IP</button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+          Если IP сотрудника при отметке не совпадает со списком — фиксируется как "не офис"
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-lbl">ДОБАВИТЬ СОТРУДНИКА</div>
+      <div class="form-grid" style="margin-bottom:16px;">
+        <div class="form-field"><label>ИМЯ ФАМИЛИЯ</label><input id="nwName" placeholder="Иван Петров"></div>
+        <div class="form-field"><label>ДОЛЖНОСТЬ</label><input id="nwRole" placeholder="Разработчик"></div>
+        <div class="form-field"><label>ЛОГИН</label><input id="nwLogin" placeholder="ivan.petrov"></div>
+        <div class="form-field"><label>ПАРОЛЬ</label><input type="password" id="nwPass" placeholder="минимум 4 символа"></div>
+        <div class="form-field">
+          <label>ТИП</label>
+          <select id="nwType">
+            <option value="office">Офис</option>
+            <option value="remote">Удалённо</option>
+            <option value="freelance">Фриланс</option>
+          </select>
+        </div>
+        <div class="form-field" style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%;flex:none;" onclick="addWorker()">+ Добавить</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-lbl">СПИСОК СОТРУДНИКОВ</div>
+      <table>
+        <thead><tr>
+          <th>ИМЯ</th><th>ДОЛЖНОСТЬ</th><th>ЛОГИН</th><th>ТИП</th><th>РОЛЬ</th><th></th>
+        </tr></thead>
+        <tbody id="adminTable"></tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- GOOGLE SHEETS CONFIG -->
+    <div class="sheets-cfg">
+      <div class="sheets-cfg-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#1a3a6e" stroke-width="2"/><path d="M3 9h18M3 15h18M9 3v18" stroke="#1a3a6e" stroke-width="2"/></svg>
+        Синхронизация с Google Таблицей
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        Данные будут автоматически записываться в вашу таблицу при завершении рабочего дня.
+      </div>
+      <div class="form-field">
+        <label>URL APPS SCRIPT (Web App)</label>
+        <input class="sheets-url-input" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/AKfy.../exec">
+      </div>
+      <div id="sheetsTestResult" style="margin-top:8px;"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-sm" onclick="testSheetsConnection()">Проверить соединение</button>
+        <button class="btn-sm green" onclick="saveScriptUrl()">Сохранить URL</button>
+      </div>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px dashed #b8c8e0;">
+        <div style="font-size:12px;font-weight:500;color:var(--accent2);margin-bottom:8px;">📋 Как подключить — инструкция (2 минуты):</div>
+        <ol class="steps-list">
+          <li>Откройте <a href="https://sheets.google.com" target="_blank">Google Sheets</a> и создайте новую таблицу. Назовите первый лист <code>Журнал</code></li>
+          <li>В меню таблицы: <strong>Расширения → Apps Script</strong></li>
+          <li>Удалите весь код и вставьте код ниже</li>
+          <li>Нажмите <strong>Сохранить (Ctrl+S)</strong>, затем <strong>Развернуть → Новое развёртывание</strong></li>
+          <li>Тип: <code>Веб-приложение</code>, доступ: <code>Все</code> → Нажмите <strong>Развернуть</strong></li>
+          <li>Скопируйте ссылку вида <code>https://script.google.com/macros/s/...</code> и вставьте выше</li>
+        </ol>
+        <div style="margin-top:12px;background:var(--white);border:1px solid #b8c8e0;border-radius:8px;padding:12px;position:relative;">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:6px;letter-spacing:0.3px;">APPS SCRIPT КОД — скопируйте целиком:</div>
+          <button onclick="copyScript()" style="position:absolute;top:10px;right:10px;background:var(--accent2);color:#fff;border:none;padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:inherit;">Копировать</button>
+          <pre id="appsScriptCode" style="font-size:10px;color:#1a3a6e;font-family:monospace;white-space:pre-wrap;line-height:1.6;margin-top:4px;"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОБЪЕКТЫ -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="section-lbl">ШИФРЫ ОБЪЕКТОВ</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Сотрудник выбирает объект при отметке ухода</div>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-field"><label>ШИФР</label><input id="nwObjCode" placeholder="напр. ОБ-2024-01"></div>
+        <div class="form-field"><label>НАЗВАНИЕ</label><input id="nwObjName" placeholder="Офисный центр Альфа"></div>
+        <div class="form-field" style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%;flex:none;" onclick="addObject()">+ Добавить</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>ШИФР</th><th>НАЗВАНИЕ</th><th></th></tr></thead>
+        <tbody id="objTable"></tbody>
+      </table>
+    </div>
+
+    <!-- РАЗДЕЛЫ -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="section-lbl">РАЗДЕЛЫ РАБОТ</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Появляются после выбора объекта</div>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-field" style="grid-column:span 2;"><label>НАЗВАНИЕ РАЗДЕЛА</label><input id="nwSecName" placeholder="напр. Архитектурные решения (АР)"></div>
+        <div class="form-field" style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%;flex:none;" onclick="addSection()">+ Добавить</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;" id="secList"></div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-outline" onclick="clearLog()" style="flex:none;padding:9px 18px;font-size:13px;">Очистить журнал</button>
+      <button class="btn btn-danger-out" onclick="resetAll()" style="flex:none;padding:9px 18px;font-size:13px;">Сбросить всё</button>
+    </div>
+  </div>
+
+<!-- ══════════ CHECKOUT MODAL ══════════ -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Отчёт об окончании работы</h3>
+      <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Step indicator -->
+      <div class="steps">
+        <div class="step-dot active" id="sd0"></div>
+        <div class="step-dot" id="sd1"></div>
+        <div class="step-dot" id="sd2"></div>
+        <span class="step-label" id="stepLabel">Шаг 1 из 3 — Выберите объект</span>
+      </div>
+
+      <!-- STEP 1: объект -->
+      <div id="step1">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Над каким объектом работали сегодня?</div>
+        <div class="obj-grid" id="objGrid"></div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:8px;">
+          <input id="objCustom" class="filter" placeholder="Или введите шифр вручную..." style="flex:1;padding:9px 12px;font-size:13px;" oninput="onCustomObj(this.value)">
+        </div>
+      </div>
+
+      <!-- STEP 2: раздел -->
+      <div id="step2" style="display:none;">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px;">Объект: <span id="s2objLabel" style="color:var(--accent);"></span></div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Выберите раздел работ:</div>
+        <div class="section-pills" id="sectionPills"></div>
+        <div style="margin-top:12px;">
+          <input id="secCustom" class="filter" placeholder="Или введите раздел вручную..." style="width:100%;padding:9px 12px;font-size:13px;" oninput="onCustomSec(this.value)">
+        </div>
+      </div>
+
+      <!-- STEP 3: описание -->
+      <div id="step3" style="display:none;">
+        <div style="font-size:13px;font-weight:500;margin-bottom:2px;">
+          <span id="s3objLabel" style="color:var(--accent);font-weight:600;"></span>
+          <span style="color:var(--muted);"> / </span>
+          <span id="s3secLabel" style="color:var(--accent2);"></span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Краткое описание выполненных работ:</div>
+        <textarea class="desc-area" id="workDesc" maxlength="500" placeholder="Например: Подготовил рабочую документацию по разделу ОВ, согласовал узлы с конструкторами..." oninput="document.getElementById('charCount').textContent=this.value.length+'/500'"></textarea>
+        <div class="char-count" id="charCount">0/500</div>
+        <div id="sheetsSendStatus"></div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="modalBackBtn" onclick="modalBack()" style="display:none;">← Назад</button>
+      <button class="btn btn-primary" id="modalNextBtn" onclick="modalNext()" style="margin-left:auto;">Далее →</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- app -->
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+function loadState() {
+  try { const s = JSON.parse(localStorage.getItem('wt3')); if (s) return s; } catch(e){}
+  return {
+    workers: [
+      { id:1, name:'Олексій Коваль',   role:'Frontend Dev', login:'oleksiy', pass:'pass1', type:'office',    isManager:false },
+      { id:2, name:'Марія Шевченко',   role:'Designer',     login:'maria',   pass:'pass2', type:'office',    isManager:false },
+      { id:3, name:'Іван Петренко',    role:'Backend Dev',  login:'ivan',    pass:'pass3', type:'remote',    isManager:false },
+      { id:4, name:'Олена Ткач',       role:'Freelancer',   login:'olena',   pass:'pass4', type:'freelance', isManager:false },
+      { id:5, name:'Адміністратор',    role:'Менеджер',     login:'admin',   pass:'admin123', type:'office', isManager:true  },
+    ],
+    log: [],
+    cfg: { start:'09:00', end:'18:00', lateMin:15, trustedIPs:[], scriptUrl:'' },
+    objects: [
+      { code:'ОБ-2024-01', name:'Офісний центр Альфа' },
+      { code:'ЖК-2024-05', name:'ЖК Сонячний' },
+      { code:'ТЦ-2023-12', name:'ТЦ Центральний' },
+    ],
+    sections: [
+      'Архітектурні рішення (АР)',
+      'Конструктивні рішення (КР)',
+      'Опалення та вентиляція (ОВ)',
+      'Водопостачання та каналізація (ВК)',
+      'Електропостачання (ЕП)',
+      'Генплан (ГП)',
+      'Кошторис',
+    ],
+    nextId: 6
+  };
+}
+
+let S = loadState();
+
+// Migration: ensure new fields exist for existing users
+if (!S.objects) S.objects = [
+  { code:'ОБ-2024-01', name:'Офісний центр Альфа' },
+  { code:'ЖК-2024-05', name:'ЖК Сонячний' },
+  { code:'ТЦ-2023-12', name:'ТЦ Центральний' },
+];
+if (!S.sections) S.sections = [
+  'Архітектурні рішення (АР)',
+  'Конструктивні рішення (КР)',
+  'Опалення та вентиляція (ОВ)',
+  'Водопостачання та каналізація (ВК)',
+  'Електропостачання (ЕП)',
+  'Генплан (ГП)',
+  'Кошторис',
+];
+if (!S.cfg.scriptUrl) S.cfg.scriptUrl = '';
+if (!S.cfg.trustedIPs) S.cfg.trustedIPs = [];
+save();
+
+function save() { localStorage.setItem('wt3', JSON.stringify(S)); }
+
+// ══════════════════════════════════════════════
+// CLOCK
+// ══════════════════════════════════════════════
+function tick() {
+  const now = new Date();
+  const hms = now.toTimeString().slice(0,8);
+  const hm  = now.toTimeString().slice(0,5);
+  const el1 = document.getElementById('bigClock');
+  const el2 = document.getElementById('hClock');
+  if (el1) el1.textContent = hms;
+  if (el2) el2.textContent = hm;
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  const ds = now.toLocaleDateString('ru-RU', opts);
+  const el3 = document.getElementById('bigDate');
+  if (el3) el3.textContent = ds;
+}
+setInterval(tick, 1000); tick();
+
+// ══════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════
+function doLogin() {
+  const login = document.getElementById('li-login').value.trim();
+  const pass  = document.getElementById('li-pass').value;
+  const user  = S.workers.find(w => w.login === login && w.pass === pass);
+  if (!user) {
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('li-pass').value = '';
+    return;
+  }
+  document.getElementById('loginErr').style.display = 'none';
+  currentUser = user;
+  document.getElementById('loginWrap').style.display = 'none';
+  document.getElementById('appWrap').style.display = 'block';
+  // Set header
+  document.getElementById('hAv').textContent = initials(user.name);
+  document.getElementById('hName').textContent = user.name.split(' ')[0];
+  // Manager tabs
+  document.querySelectorAll('.manager-only').forEach(el => {
+    el.style.display = user.isManager ? '' : 'none';
+  });
+  // Init first page
+  currentGPS = null;
+  showPage('checkin', document.querySelector('[data-page="checkin"]'));
+}
+
+function doLogout() {
+  currentUser = null; currentGPS = null;
+  document.getElementById('appWrap').style.display = 'none';
+  document.getElementById('loginWrap').style.display = 'flex';
+  document.getElementById('li-login').value = '';
+  document.getElementById('li-pass').value = '';
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'checkin')   renderCheckin();
+  if (id === 'today')     renderToday();
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'admin')     renderAdmin();
+}
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+function initials(n) { return n.split(' ').map(p=>p[0]).join('').toUpperCase().slice(0,2); }
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function nowTime()  { return new Date().toTimeString().slice(0,5); }
+function calcH(t1, t2) {
+  const [h1,m1] = t1.split(':').map(Number);
+  const [h2,m2] = t2.split(':').map(Number);
+  const diff = (h2*60+m2) - (h1*60+m1);
+  if (diff <= 0) return '—';
+  return (diff/60).toFixed(1);
+}
+function isLate(time) {
+  const [sh, sm] = S.cfg.start.split(':').map(Number);
+  const [th, tm] = time.split(':').map(Number);
+  return (th*60+tm) > (sh*60+sm + S.cfg.lateMin);
+}
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString('ru-RU', { day:'numeric', month:'short' });
+}
+
+// ══════════════════════════════════════════════
+// NOTIFICATIONS
+// ══════════════════════════════════════════════
+function notify(msg, type='ok') {
+  const c = document.getElementById('notifWrap');
+  const n = document.createElement('div');
+  n.className = `notif notif-${type}`;
+  const icon = type==='ok' ? '✓' : type==='err' ? '✕' : 'ℹ';
+  n.innerHTML = `<strong>${icon}</strong> ${msg}`;
+  c.appendChild(n);
+  setTimeout(() => { n.style.transition='opacity .4s'; n.style.opacity='0'; setTimeout(()=>n.remove(),400); }, 2800);
+}
+
+// ══════════════════════════════════════════════
+// IP DETECTION
+// ══════════════════════════════════════════════
+let detectedIP = null;
+let ipVerified = false;
+
+async function detectIP() {
+  const txt = document.getElementById('ipText');
+  const det = document.getElementById('ipDetail');
+  const badge = document.getElementById('ipBadge');
+  if (!txt) return;
+  try {
+    const r = await fetch('https://api.ipify.org?format=json');
+    const d = await r.json();
+    detectedIP = d.ip;
+    txt.textContent = detectedIP;
+
+    const trusted = (S.cfg.trustedIPs || []);
+    if (trusted.length === 0) {
+      det.textContent = 'Офисный IP не настроен — отметьте в настройках';
+      badge.innerHTML = '<span class="pill pill-gray">Не настроено</span>';
+      ipVerified = false;
+    } else if (trusted.includes(detectedIP)) {
+      det.textContent = '✓ Совпадает с офисным IP';
+      badge.innerHTML = '<span class="pill pill-green">Офис</span>';
+      ipVerified = true;
+    } else {
+      det.textContent = 'Не совпадает с офисным IP';
+      badge.innerHTML = '<span class="pill pill-orange">Не офис</span>';
+      ipVerified = false;
+    }
+  } catch(e) {
+    detectedIP = null;
+    txt.textContent = 'Не удалось определить IP';
+    det.textContent = 'Проверьте подключение';
+    badge.innerHTML = '<span class="pill pill-red">Ошибка</span>';
+  }
+}
+
+// ══════════════════════════════════════════════
+// CHECK-IN PAGE
+// ══════════════════════════════════════════════
+function renderCheckin() {
+  if (!currentUser) return;
+  const today = todayStr();
+  const entry = S.log.find(l => l.workerId===currentUser.id && l.date===today);
+
+  const ind     = document.getElementById('stateInd');
+  const msg     = document.getElementById('stateMsg');
+  const detail  = document.getElementById('stateDetail');
+  const pill    = document.getElementById('statePill');
+  const btnIn   = document.getElementById('btnCheckIn');
+  const btnOut  = document.getElementById('btnCheckOut');
+
+  // Detect IP every time checkin page opens
+  detectedIP = null; ipVerified = false;
+  detectIP();
+
+  if (!entry) {
+    ind.className = 'status-indicator';
+    msg.textContent = 'Вы ещё не отметились сегодня';
+    detail.textContent = `Рабочий день начинается в ${S.cfg.start}`;
+    pill.innerHTML = '<span class="pill pill-gray">Ожидание</span>';
+    btnIn.disabled = false; btnOut.disabled = true;
+  } else if (!entry.checkOut) {
+    ind.className = 'status-indicator green';
+    msg.textContent = `Вы на работе с ${entry.checkIn}`;
+    detail.textContent = entry.status==='late'
+      ? `Опоздание на ${lateMinutes(entry.checkIn)} мин`
+      : 'Пришли вовремя 👍';
+    pill.innerHTML = entry.status==='late'
+      ? '<span class="pill pill-orange">Опоздание</span>'
+      : '<span class="pill pill-green">Вовремя</span>';
+    btnIn.disabled = true; btnOut.disabled = false;
+  } else {
+    ind.className = 'status-indicator';
+    msg.textContent = `День завершён: ${entry.checkIn} — ${entry.checkOut}`;
+    detail.textContent = `Отработано: ${entry.hours} ч`;
+    pill.innerHTML = '<span class="pill pill-blue">Завершён</span>';
+    btnIn.disabled = true; btnOut.disabled = true;
+  }
+
+  // My log
+  const myEntries = S.log
+    .filter(l => l.workerId===currentUser.id)
+    .sort((a,b) => b.date.localeCompare(a.date))
+    .slice(0,7);
+
+  document.getElementById('myLog').innerHTML = myEntries.length === 0
+    ? '<div style="color:var(--muted);font-size:12px;padding:12px 0;">Нет записей</div>'
+    : myEntries.map(e => {
+        const sp = e.status==='late'
+          ? `<span class="pill pill-orange" style="font-size:10px;">Опоздание</span>`
+          : `<span class="pill pill-green" style="font-size:10px;">Вовремя</span>`;
+        const netInfo = e.ssid ? `📶 ${e.ssid}` : e.ip ? `🌐 ${e.ip}` : '';
+        return `<div class="log-row">
+          <span style="color:var(--muted);min-width:70px;">${fmtDate(e.date)}</span>
+          <span style="min-width:50px;">${e.checkIn}</span>
+          <span style="color:var(--muted);">→ ${e.checkOut||'...'}</span>
+          <span style="color:var(--muted);">${e.hours ? e.hours+'ч' : ''}</span>
+          <span style="color:var(--muted);font-size:11px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${netInfo}</span>
+          <span style="margin-left:auto;">${sp}</span>
+        </div>`;
+      }).join('');
+}
+
+function lateMinutes(time) {
+  const [sh,sm] = S.cfg.start.split(':').map(Number);
+  const [th,tm] = time.split(':').map(Number);
+  return Math.max(0, (th*60+tm) - (sh*60+sm));
+}
+
+function doCheckIn() {
+  const today = todayStr();
+  if (S.log.find(l => l.workerId===currentUser.id && l.date===today)) {
+    notify('Уже отмечен сегодня', 'err'); return;
+  }
+  const time = nowTime();
+  const late = isLate(time);
+  const ssid = (document.getElementById('ssidInput')?.value || '').trim();
+  const trusted = S.cfg.trustedIPs || [];
+  const locType = ipVerified ? 'office' : 'remote';
+
+  // Warn if not in office network but worker is office type
+  if (currentUser.type === 'office' && !ipVerified && trusted.length > 0) {
+    if (!confirm(`Ваш IP (${detectedIP||'неизвестен'}) не совпадает с офисным.\nОтметиться как "удалённо"?`)) return;
+  }
+
+  S.log.push({
+    id: Date.now(),
+    workerId: currentUser.id,
+    workerName: currentUser.name,
+    date: today,
+    checkIn: time,
+    checkOut: null,
+    hours: null,
+    ip: detectedIP || null,
+    ssid: ssid || null,
+    locType,
+    ipVerified,
+    status: late ? 'late' : 'on-time'
+  });
+  save();
+  notify(`Приход отмечен в ${time}${late ? ' — опоздание' : ''}${!ipVerified&&trusted.length>0?' (удалённо)':''}`, late ? 'info' : 'ok');
+  renderCheckin();
+}
+
+function doCheckOut() {
+  // Instead of immediately checking out, open the work report modal
+  const today = todayStr();
+  const entry = S.log.find(l => l.workerId===currentUser.id && l.date===today && !l.checkOut);
+  if (!entry) { notify('Сначала отметьте приход', 'err'); return; }
+  openCheckoutModal();
+}
+
+// ══════════════════════════════════════════════
+// CHECKOUT MODAL
+// ══════════════════════════════════════════════
+let modalStep = 1;
+let selectedObj = null;
+let selectedSec = null;
+
+function openCheckoutModal() {
+  modalStep = 1;
+  selectedObj = null;
+  selectedSec = null;
+  document.getElementById('objCustom').value = '';
+  document.getElementById('secCustom') && (document.getElementById('secCustom').value = '');
+  document.getElementById('workDesc').value = '';
+  document.getElementById('charCount').textContent = '0/500';
+  document.getElementById('sheetsSendStatus').innerHTML = '';
+  renderModalStep();
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+function closeCheckoutModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function renderModalStep() {
+  // Step dots
+  [0,1,2].forEach(i => {
+    const d = document.getElementById('sd'+i);
+    d.className = 'step-dot' + (i+1 < modalStep ? ' done' : i+1 === modalStep ? ' active' : '');
+  });
+  const labels = ['Шаг 1 из 3 — Выберите объект','Шаг 2 из 3 — Выберите раздел','Шаг 3 из 3 — Описание'];
+  document.getElementById('stepLabel').textContent = labels[modalStep-1];
+
+  // Show/hide steps
+  ['step1','step2','step3'].forEach((id,i) => {
+    document.getElementById(id).style.display = i+1 === modalStep ? '' : 'none';
+  });
+
+  // Back button
+  document.getElementById('modalBackBtn').style.display = modalStep > 1 ? '' : 'none';
+
+  // Next/Finish button
+  const btn = document.getElementById('modalNextBtn');
+  btn.textContent = modalStep === 3 ? '✓ Завершить день' : 'Далее →';
+
+  if (modalStep === 1) renderObjGrid();
+  if (modalStep === 2) renderSectionPills();
+  if (modalStep === 3) {
+    document.getElementById('s3objLabel').textContent = selectedObj;
+    document.getElementById('s3secLabel').textContent = selectedSec;
+    setTimeout(() => document.getElementById('workDesc').focus(), 100);
+  }
+}
+
+function renderObjGrid() {
+  document.getElementById('objGrid').innerHTML = S.objects.map(o => `
+    <div class="obj-card ${selectedObj===o.code?'selected':''}" onclick="selectObj('${o.code}')">
+      <div class="obj-code">${o.code}</div>
+      <div class="obj-name">${o.name}</div>
+    </div>`).join('');
+}
+
+function selectObj(code) {
+  selectedObj = code;
+  document.getElementById('objCustom').value = '';
+  renderObjGrid();
+}
+
+function onCustomObj(val) {
+  selectedObj = val.trim() || null;
+  document.getElementById('objGrid').querySelectorAll('.obj-card').forEach(c => c.classList.remove('selected'));
+}
+
+function renderSectionPills() {
+  document.getElementById('s2objLabel').textContent = selectedObj;
+  document.getElementById('sectionPills').innerHTML = S.sections.map(s => `
+    <div class="sec-pill ${selectedSec===s?'selected':''}" onclick="selectSec('${s.replace(/'/g,"\\'")}')">${s}</div>`).join('');
+}
+
+function selectSec(name) {
+  selectedSec = name;
+  document.getElementById('secCustom').value = '';
+  document.querySelectorAll('.sec-pill').forEach(p => {
+    p.classList.toggle('selected', p.textContent === name);
+  });
+}
+
+function onCustomSec(val) {
+  selectedSec = val.trim() || null;
+  document.querySelectorAll('.sec-pill').forEach(p => p.classList.remove('selected'));
+}
+
+function modalNext() {
+  if (modalStep === 1) {
+    if (!selectedObj) { notify('Выберите или введите шифр объекта', 'err'); return; }
+    modalStep = 2;
+  } else if (modalStep === 2) {
+    if (!selectedSec) { notify('Выберите или введите раздел', 'err'); return; }
+    modalStep = 3;
+  } else if (modalStep === 3) {
+    const desc = document.getElementById('workDesc').value.trim();
+    if (!desc) { notify('Введите краткое описание работ', 'err'); return; }
+    finalizeCheckout(desc);
+    return;
+  }
+  renderModalStep();
+}
+
+function modalBack() {
+  if (modalStep > 1) { modalStep--; renderModalStep(); }
+}
+
+async function finalizeCheckout(desc) {
+  const today = todayStr();
+  const entry = S.log.find(l => l.workerId===currentUser.id && l.date===today && !l.checkOut);
+  if (!entry) { closeCheckoutModal(); return; }
+
+  const time = nowTime();
+  entry.checkOut = time;
+  entry.hours = calcH(entry.checkIn, time);
+  entry.objCode = selectedObj;
+  entry.section = selectedSec;
+  entry.description = desc;
+  save();
+
+  // Send to Google Sheets
+  const statusEl = document.getElementById('sheetsSendStatus');
+  statusEl.innerHTML = '<div class="sheets-status loading">⏳ Отправляем данные в Google Таблицу...</div>';
+
+  const scriptUrl = S.cfg.scriptUrl;
+  if (scriptUrl) {
+    try {
+      const row = {
+        date: entry.date,
+        worker: entry.workerName,
+        checkin: entry.checkIn,
+        checkout: entry.checkOut,
+        hours: entry.hours,
+        objCode: entry.objCode,
+        section: entry.section,
+        description: desc,
+        ip: entry.ip || '',
+        ssid: entry.ssid || '',
+        location: entry.ipVerified ? 'офис' : 'не офис',
+        status: entry.status === 'late' ? 'опоздание' : 'вовремя'
+      };
+      const res = await fetch(scriptUrl, {
+        method: 'POST',
+        body: JSON.stringify(row)
+      });
+      const txt = await res.text();
+      if (txt.includes('OK')) {
+        statusEl.innerHTML = '<div class="sheets-status ok">✓ Данные записаны в Google Таблицу</div>';
+      } else {
+        statusEl.innerHTML = '<div class="sheets-status err">⚠ Таблица ответила неожиданно. Данные сохранены локально.</div>';
+      }
+    } catch(e) {
+      statusEl.innerHTML = '<div class="sheets-status err">⚠ Не удалось отправить в таблицу. Данные сохранены локально.</div>';
+    }
+  } else {
+    statusEl.innerHTML = '<div class="sheets-status loading">ℹ Google Sheets не настроен. Данные сохранены локально.</div>';
+  }
+
+  notify(`Уход отмечен в ${time} — ${entry.hours}ч`, 'ok');
+
+  // Auto-close after 2s
+  setTimeout(() => {
+    closeCheckoutModal();
+    renderCheckin();
+  }, 2000);
+}
+
+// ══════════════════════════════════════════════
+// TODAY PAGE
+// ══════════════════════════════════════════════
+function renderToday() {
+  const today = todayStr();
+  const opts  = { weekday:'long', day:'numeric', month:'long' };
+  document.getElementById('todaySubtitle').textContent =
+    new Date().toLocaleDateString('ru-RU', opts);
+
+  const todayLog = S.log.filter(l => l.date===today);
+  const present  = todayLog.filter(l => l.checkIn && !l.checkOut).length;
+  const done     = todayLog.filter(l => l.checkOut).length;
+  const late     = todayLog.filter(l => l.status==='late').length;
+  const absent   = S.workers.filter(w => !w.isManager).length - todayLog.length;
+
+  document.getElementById('todayStats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">СЕЙЧАС В РАБОТЕ</div><div class="stat-val green">${present}</div></div>
+    <div class="stat-card"><div class="stat-label">ЗАВЕРШИЛИ ДЕНЬ</div><div class="stat-val blue">${done}</div></div>
+    <div class="stat-card"><div class="stat-label">ОПОЗДАЛИ</div><div class="stat-val orange">${late}</div></div>
+    <div class="stat-card"><div class="stat-label">НЕ ПРИШЛИ</div><div class="stat-val red">${Math.max(0,absent)}</div></div>
+  `;
+
+  const tbody = document.getElementById('todayTable');
+  tbody.innerHTML = S.workers.filter(w=>!w.isManager).map(w => {
+    const e = todayLog.find(l => l.workerId===w.id);
+    let statusHtml, checkIn='—', checkOut='—', hours='—', network='<span style="color:var(--muted);font-size:11px;">—</span>';
+    if (!e) {
+      statusHtml = '<span class="pill pill-red">Нет</span>';
+    } else {
+      checkIn = e.checkIn;
+      checkOut = e.checkOut||'…';
+      hours = e.hours ? e.hours+'ч' : '…';
+      statusHtml = e.checkOut
+        ? '<span class="pill pill-blue">Завершил</span>'
+        : e.status==='late'
+          ? '<span class="pill pill-orange">Опоздал</span>'
+          : '<span class="pill pill-green">Вовремя</span>';
+      if (e.ip || e.ssid) {
+        const netStr = [e.ssid ? `📶 ${e.ssid}` : '', e.ip ? `🌐 ${e.ip}` : ''].filter(Boolean).join('  ');
+        const locPill = e.ipVerified
+          ? `<span class="pill pill-green" style="font-size:10px;">Офис</span>`
+          : `<span class="pill pill-orange" style="font-size:10px;">Не офис</span>`;
+        network = `<div style="font-size:11px;">${netStr}</div><div style="margin-top:3px;">${locPill}</div>`;
+      }
+    }
+    const typeIcon = w.type==='remote'?'🏠 ':w.type==='freelance'?'💻 ':'';
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;">${initials(w.name)}</div>
+        <div><div style="font-weight:500;">${w.name}</div><div style="font-size:11px;color:var(--muted);">${typeIcon}${w.role}</div></div>
+      </div></td>
+      <td>${checkIn}</td><td>${checkOut}</td><td>${hours}</td><td>${network}</td><td>${statusHtml}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function renderDashboard() {
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate()-30);
+  const recent = S.log.filter(l => new Date(l.date) >= cutoff);
+
+  const total = recent.length;
+  const late  = recent.filter(l => l.status==='late').length;
+  const avgH  = recent.filter(l=>l.hours&&l.hours!=='—').reduce((a,l)=>a+(+l.hours),0) /
+                (recent.filter(l=>l.hours&&l.hours!=='—').length||1);
+  const inOffice = recent.filter(l => l.ipVerified).length;
+
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">ЗАПИСЕЙ (30 ДНЕЙ)</div><div class="stat-val green">${total}</div></div>
+    <div class="stat-card"><div class="stat-label">ОПОЗДАНИЙ</div><div class="stat-val orange">${late}</div>
+      <div class="stat-change">${total ? Math.round(late/total*100) : 0}% от всех</div></div>
+    <div class="stat-card"><div class="stat-label">СРЕДНЕЕ ЧАСОВ/ДЕНЬ</div><div class="stat-val blue">${avgH.toFixed(1)}</div></div>
+    <div class="stat-card"><div class="stat-label">ИЗ ОФИСА</div><div class="stat-val green">${inOffice}</div>
+      <div class="stat-change">${total ? Math.round(inOffice/total*100) : 0}% от всех</div></div>
+  `;
+
+  // Late by worker
+  const lateByWorker = {};
+  S.workers.filter(w=>!w.isManager).forEach(w => {
+    lateByWorker[w.id] = { name: w.name, count: recent.filter(l=>l.workerId===w.id&&l.status==='late').length };
+  });
+  const maxLate = Math.max(1, ...Object.values(lateByWorker).map(x=>x.count));
+  document.getElementById('lateBars').innerHTML = Object.values(lateByWorker)
+    .sort((a,b)=>b.count-a.count)
+    .map(r => `
+    <div class="late-bar-row">
+      <div class="late-bar-name">${r.name.split(' ')[0]}</div>
+      <div class="late-bar-track"><div class="late-bar-fill" style="width:${r.count/maxLate*100}%"></div></div>
+      <div class="late-bar-val">${r.count}</div>
+    </div>`).join('');
+
+  // Type summary
+  const byType = { office:0, remote:0, freelance:0 };
+  recent.forEach(l => {
+    const w = S.workers.find(w=>w.id===l.workerId);
+    if (w) byType[w.type] = (byType[w.type]||0) + 1;
+  });
+  const icons = { office:'🏢', remote:'🏠', freelance:'💻' };
+  const labels = { office:'Офис', remote:'Удалённо', freelance:'Фриланс' };
+  document.getElementById('typeSummary').innerHTML = ['office','remote','freelance'].map(t => `
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:18px;">${icons[t]}</span>
+      <div style="flex:1;"><div style="font-size:13px;font-weight:500;">${labels[t]}</div>
+        <div style="font-size:11px;color:var(--muted);">${byType[t]} отметок</div></div>
+      <div style="font-size:15px;font-weight:600;color:var(--accent);">${byType[t]}</div>
+    </div>`).join('');
+
+  // Populate filter
+  const sel = document.getElementById('filterWorker');
+  sel.innerHTML = '<option value="">Все сотрудники</option>' +
+    S.workers.filter(w=>!w.isManager).map(w=>`<option value="${w.id}">${w.name}</option>`).join('');
+
+  renderLog();
+}
+
+function renderLog() {
+  const dateF   = document.getElementById('filterDate')?.value || '';
+  const workerF = document.getElementById('filterWorker')?.value || '';
+  const statusF = document.getElementById('filterStatus')?.value || '';
+
+  let rows = [...S.log].sort((a,b) => (b.date+b.checkIn).localeCompare(a.date+a.checkIn));
+  if (dateF)   rows = rows.filter(l => l.date === dateF);
+  if (workerF) rows = rows.filter(l => l.workerId === +workerF);
+  if (statusF) rows = rows.filter(l => l.status === statusF);
+
+  const tbody = document.getElementById('logTable');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Нет данных</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(l => {
+    const w = S.workers.find(w=>w.id===l.workerId);
+    const av = w ? `<div style="display:flex;align-items:center;gap:8px;"><div style="width:26px;height:26px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;">${initials(l.workerName)}</div>${l.workerName}</div>` : l.workerName;
+    const sp = l.status==='late'
+      ? '<span class="pill pill-orange">Опоздание</span>'
+      : '<span class="pill pill-green">Вовремя</span>';
+    const netCell = [l.ssid ? `📶 ${l.ssid}` : '', l.ip || ''].filter(Boolean).join('  ') ||
+      '<span style="color:var(--muted);">—</span>';
+    const locBadge = (S.cfg.trustedIPs||[]).length > 0
+      ? (l.ipVerified
+          ? ' <span class="pill pill-green" style="font-size:10px;">Офис</span>'
+          : ' <span class="pill pill-orange" style="font-size:10px;">Не офис</span>')
+      : '';
+    return `<tr>
+      <td>${av}</td>
+      <td>${fmtDate(l.date)}</td>
+      <td><strong>${l.checkIn}</strong></td>
+      <td>${l.checkOut||'—'}</td>
+      <td>${l.hours ? l.hours+'ч' : '—'}</td>
+      <td><span style="font-family:monospace;font-size:11px;color:var(--accent);font-weight:600;">${l.objCode||'—'}</span></td>
+      <td style="font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.section||''}">${l.section||'—'}</td>
+      <td style="font-size:11px;">${netCell}${locBadge}</td>
+      <td>${sp}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════════
+function renderAdmin() {
+  document.getElementById('cfgStart').value = S.cfg.start;
+  document.getElementById('cfgEnd').value   = S.cfg.end;
+  document.getElementById('cfgLate').value  = S.cfg.lateMin;
+  document.getElementById('cfgIPs').value   = (S.cfg.trustedIPs||[]).join(', ');
+  document.getElementById('cfgScriptUrl').value = S.cfg.scriptUrl || '';
+
+  // Show Apps Script code
+  const code = `function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('Журнал') || ss.insertSheet('Журнал');
+
+    // Add header if empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        'Дата','Сотрудник','Приход','Уход','Часов',
+        'Объект (шифр)','Раздел','Описание работ',
+        'IP','Wi-Fi','Локация','Статус'
+      ]);
+      sheet.getRange(1,1,1,12).setFontWeight('bold')
+        .setBackground('#2d5a27').setFontColor('#ffffff');
+    }
+
+    sheet.appendRow([
+      data.date, data.worker, data.checkin, data.checkout,
+      data.hours, data.objCode, data.section, data.description,
+      data.ip, data.ssid, data.location, data.status
+    ]);
+
+    return ContentService
+      .createTextOutput('OK')
+      .setMimeType(ContentService.MimeType.TEXT);
+  } catch(err) {
+    return ContentService
+      .createTextOutput('ERROR: ' + err.message)
+      .setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput('WorkTrack OK')
+    .setMimeType(ContentService.MimeType.TEXT);
+}`;
+  document.getElementById('appsScriptCode').textContent = code;
+
+  // Show current IP
+  fetch('https://api.ipify.org?format=json')
+    .then(r=>r.json())
+    .then(d => { document.getElementById('myIPDisplay').textContent = `Ваш текущий IP: ${d.ip}`; })
+    .catch(()=>{ document.getElementById('myIPDisplay').textContent = 'Не удалось определить IP'; });
+
+  // Objects table
+  renderObjTable();
+
+  // Sections list
+  renderSecList();
+
+  // Workers table
+  const tbody = document.getElementById('adminTable');
+  tbody.innerHTML = S.workers.map(w => `
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;">${initials(w.name)}</div>
+        ${w.name}
+      </div></td>
+      <td>${w.role}</td>
+      <td style="font-family:monospace;font-size:12px;color:var(--muted);">${w.login}</td>
+      <td>${w.type==='remote'?'🏠 Удалённо':w.type==='freelance'?'💻 Фриланс':'🏢 Офис'}</td>
+      <td>${w.isManager ? '<span class="pill pill-blue">Менеджер</span>' : '<span class="pill pill-gray">Сотрудник</span>'}</td>
+      <td>${!w.isManager ? `<button onclick="removeWorker(${w.id})" style="background:none;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-family:inherit;" onmouseover="this.style.borderColor='var(--danger)';this.style.color='var(--danger)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Удалить</button>` : ''}</td>
+    </tr>`).join('');
+}
+
+function renderObjTable() {
+  document.getElementById('objTable').innerHTML = S.objects.map((o,i) => `
+    <tr>
+      <td style="font-family:monospace;font-weight:600;color:var(--accent);">${o.code}</td>
+      <td>${o.name}</td>
+      <td><button onclick="removeObj(${i})" style="background:none;border:1px solid var(--border);color:var(--muted);padding:3px 8px;border-radius:4px;cursor:pointer;font-size:11px;font-family:inherit;">✕</button></td>
+    </tr>`).join('') || '<tr><td colspan="3" style="color:var(--muted);text-align:center;padding:16px;">Нет объектов</td></tr>';
+}
+
+function renderSecList() {
+  document.getElementById('secList').innerHTML = S.sections.map((s,i) => `
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--accent2-light);border:1px solid #b8c8e0;border-radius:20px;font-size:12px;color:var(--accent2);">
+      ${s}
+      <button onclick="removeSec(${i})" style="background:none;border:none;cursor:pointer;color:var(--accent2);font-size:12px;padding:0;line-height:1;">✕</button>
+    </div>`).join('') || '<span style="color:var(--muted);font-size:12px;">Нет разделов</span>';
+}
+
+function addObject() {
+  const code = document.getElementById('nwObjCode').value.trim();
+  const name = document.getElementById('nwObjName').value.trim();
+  if (!code || !name) { notify('Введите шифр и название объекта', 'err'); return; }
+  if (S.objects.find(o=>o.code===code)) { notify('Такой шифр уже существует', 'err'); return; }
+  S.objects.push({ code, name });
+  save(); notify(`Объект ${code} добавлен`, 'ok');
+  document.getElementById('nwObjCode').value = '';
+  document.getElementById('nwObjName').value = '';
+  renderObjTable();
+}
+
+function removeObj(i) {
+  S.objects.splice(i, 1);
+  save(); renderObjTable();
+}
+
+function addSection() {
+  const name = document.getElementById('nwSecName').value.trim();
+  if (!name) { notify('Введите название раздела', 'err'); return; }
+  if (S.sections.includes(name)) { notify('Такой раздел уже есть', 'err'); return; }
+  S.sections.push(name);
+  save(); notify('Раздел добавлен', 'ok');
+  document.getElementById('nwSecName').value = '';
+  renderSecList();
+}
+
+function removeSec(i) {
+  S.sections.splice(i, 1);
+  save(); renderSecList();
+}
+
+function saveScriptUrl() {
+  const url = document.getElementById('cfgScriptUrl').value.trim();
+  S.cfg.scriptUrl = url;
+  save(); notify('URL сохранён', 'ok');
+}
+
+async function testSheetsConnection() {
+  const url = document.getElementById('cfgScriptUrl').value.trim();
+  const el = document.getElementById('sheetsTestResult');
+  if (!url) { el.innerHTML = '<div class="sheets-status err">Сначала введите URL</div>'; return; }
+  el.innerHTML = '<div class="sheets-status loading">⏳ Проверяем...</div>';
+  try {
+    const r = await fetch(url);
+    const t = await r.text();
+    if (t.includes('WorkTrack') || t.includes('OK')) {
+      el.innerHTML = '<div class="sheets-status ok">✓ Соединение работает!</div>';
+    } else {
+      el.innerHTML = `<div class="sheets-status err">⚠ Ответ: ${t.slice(0,80)}</div>`;
+    }
+  } catch(e) {
+    el.innerHTML = '<div class="sheets-status err">⚠ Ошибка подключения. Проверьте URL и настройки доступа.</div>';
+  }
+}
+
+function copyScript() {
+  const code = document.getElementById('appsScriptCode').textContent;
+  navigator.clipboard.writeText(code).then(() => notify('Код скопирован!', 'ok'));
+}
+
+function saveCfg() {
+  S.cfg.start   = document.getElementById('cfgStart').value;
+  S.cfg.end     = document.getElementById('cfgEnd').value;
+  S.cfg.lateMin = +document.getElementById('cfgLate').value;
+  const ipsRaw  = document.getElementById('cfgIPs').value;
+  S.cfg.trustedIPs = ipsRaw.split(',').map(s=>s.trim()).filter(Boolean);
+  save(); notify('Настройки сохранены', 'ok');
+}
+
+async function addMyIP() {
+  try {
+    const r = await fetch('https://api.ipify.org?format=json');
+    const d = await r.json();
+    const el = document.getElementById('cfgIPs');
+    const existing = el.value.split(',').map(s=>s.trim()).filter(Boolean);
+    if (!existing.includes(d.ip)) {
+      el.value = [...existing, d.ip].join(', ');
+      notify(`IP ${d.ip} добавлен`, 'ok');
+    } else {
+      notify('Этот IP уже в списке', 'info');
+    }
+  } catch(e) { notify('Не удалось получить IP', 'err'); }
+}
+
+function addWorker() {
+  const name  = document.getElementById('nwName').value.trim();
+  const role  = document.getElementById('nwRole').value.trim();
+  const login = document.getElementById('nwLogin').value.trim();
+  const pass  = document.getElementById('nwPass').value.trim();
+  const type  = document.getElementById('nwType').value;
+  if (!name||!role||!login||pass.length<4) { notify('Заполните все поля (пароль ≥ 4 символа)', 'err'); return; }
+  if (S.workers.find(w=>w.login===login)) { notify('Логин уже занят', 'err'); return; }
+  S.workers.push({ id:S.nextId++, name, role, login, pass, type, isManager:false });
+  save(); notify(`Добавлен: ${name}`, 'ok');
+  document.getElementById('nwName').value=''; document.getElementById('nwRole').value='';
+  document.getElementById('nwLogin').value=''; document.getElementById('nwPass').value='';
+  renderAdmin();
+}
+
+function removeWorker(id) {
+  const w = S.workers.find(w=>w.id===id);
+  if (!confirm(`Удалить ${w?.name}?`)) return;
+  S.workers = S.workers.filter(w=>w.id!==id);
+  save(); notify('Сотрудник удалён', 'info'); renderAdmin();
+}
+
+function clearLog() {
+  if (!confirm('Очистить весь журнал?')) return;
+  S.log=[]; save(); notify('Журнал очищен','info'); renderAdmin();
+}
+
+function resetAll() {
+  if (!confirm('Сбросить ВСЕ данные? Отменить невозможно!')) return;
+  localStorage.removeItem('wt3'); location.reload();
+}
+
+// ══════════════════════════════════════════════
+// CSV EXPORT
+// ══════════════════════════════════════════════
+function exportCSV() {
+  const head = ['Сотрудник','Дата','Приход','Уход','Часов','Объект (шифр)','Раздел','Описание','Wi-Fi','IP','Локация','Статус'];
+  const rows = S.log.map(l => [
+    `"${l.workerName}"`, l.date, l.checkIn, l.checkOut||'', l.hours||'',
+    l.objCode||'', `"${l.section||''}"`, `"${(l.description||'').replace(/"/g,"'")}"`,
+    l.ssid||'', l.ip||'', l.ipVerified?'офис':'не офис', l.status
+  ]);
+  const csv = [head,...rows].map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  a.download = `worktrack_${todayStr()}.csv`;
+  a.click();
+  notify('CSV экспортирован', 'ok');
+}
+</script>
+</body>
+</html>
